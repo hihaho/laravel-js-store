@@ -66,5 +66,12 @@ jobs:
           coverage: none
           tools: composer:v2
 
+      # composer.lock is not committed, so install first: audit needs the
+      # installed packages to check.
+      - name: Install dependencies
+        run: composer update --prefer-dist --no-interaction --no-progress
+
+      # This job checks security advisories. Abandoned packages are
+      # reported, not failed on.
       - name: Audit dependencies
-        run: composer audit --no-interaction
+        run: composer audit --no-interaction --abandoned=report
