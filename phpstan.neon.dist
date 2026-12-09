@@ -22,6 +22,9 @@ parameters:
         declare: 100
 
     type_perfect:
+        no_param_type_removal: true
+        no_isset_on_object: true
+        no_empty_on_object: true
         null_over_false: true
         no_mixed: false
         narrow_param: false

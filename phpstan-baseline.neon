@@ -13,12 +13,6 @@ parameters:
 			path: src/AbstractFrontendDataProvider.php
 
 		-
-			rawMessage: 'Out of 23 possible param types, only 9 - 39.1 %% actually have it. Add more param types to get over 100 %%'
-			identifier: typeCoverage.paramTypeCoverage
-			count: 2
-			path: src/Console/MakeFrontendDataProviderCommand.php
-
-		-
 			rawMessage: 'Out of 79 possible return types, only 77 - 97.4 %% actually have it. Add more return types to get over 100 %%'
 			identifier: typeCoverage.returnTypeCoverage
 			count: 1
@@ -37,7 +31,7 @@ parameters:
 			path: src/DataProviderCollection.php
 
 		-
-			rawMessage: 'Out of 23 possible param types, only 9 - 39.1 %% actually have it. Add more param types to get over 100 %%'
+			rawMessage: 'Out of 16 possible param types, only 8 - 50.0 %% actually have it. Add more param types to get over 100 %%'
 			identifier: typeCoverage.paramTypeCoverage
 			count: 1
 			path: src/DataProviderCollection.php
@@ -79,13 +73,19 @@ parameters:
 			path: src/Octane/PrepareStoreForNextOperation.php
 
 		-
-			rawMessage: 'Out of 23 possible param types, only 9 - 39.1 %% actually have it. Add more param types to get over 100 %%'
+			rawMessage: 'Only booleans are allowed in a negated boolean, mixed given.'
+			identifier: booleanNot.exprNotBoolean
+			count: 1
+			path: src/Octane/PrepareStoreForNextOperation.php
+
+		-
+			rawMessage: 'Out of 16 possible param types, only 8 - 50.0 %% actually have it. Add more param types to get over 100 %%'
 			identifier: typeCoverage.paramTypeCoverage
 			count: 1
 			path: src/Octane/PrepareStoreForNextOperation.php
 
 		-
-			rawMessage: 'Out of 23 possible param types, only 9 - 39.1 %% actually have it. Add more param types to get over 100 %%'
+			rawMessage: 'Out of 16 possible param types, only 8 - 50.0 %% actually have it. Add more param types to get over 100 %%'
 			identifier: typeCoverage.paramTypeCoverage
 			count: 4
 			path: src/ServiceProvider.php
@@ -127,9 +127,9 @@ parameters:
 			path: src/Store.php
 
 		-
-			rawMessage: 'Out of 23 possible param types, only 9 - 39.1 %% actually have it. Add more param types to get over 100 %%'
+			rawMessage: 'Out of 16 possible param types, only 8 - 50.0 %% actually have it. Add more param types to get over 100 %%'
 			identifier: typeCoverage.paramTypeCoverage
-			count: 2
+			count: 1
 			path: src/Store.php
 
 		-
@@ -139,7 +139,7 @@ parameters:
 			path: src/Store.php
 
 		-
-			rawMessage: 'Out of 23 possible param types, only 9 - 39.1 %% actually have it. Add more param types to get over 100 %%'
+			rawMessage: 'Out of 16 possible param types, only 8 - 50.0 %% actually have it. Add more param types to get over 100 %%'
 			identifier: typeCoverage.paramTypeCoverage
 			count: 1
 			path: src/helpers/store.php
@@ -205,12 +205,6 @@ parameters:
 			path: tests/ScriptBladeTest.php
 
 		-
-			rawMessage: 'Out of 23 possible param types, only 9 - 39.1 %% actually have it. Add more param types to get over 100 %%'
-			identifier: typeCoverage.paramTypeCoverage
-			count: 1
-			path: tests/ScriptBladeTest.php
-
-		-
 			rawMessage: 'Parameter #1 $view of function view expects view-string|null, string given.'
 			identifier: argument.type
 			count: 19
@@ -256,12 +250,6 @@ parameters:
 			rawMessage: 'Cannot call method make() on Illuminate\Foundation\Application|null.'
 			identifier: method.nonObject
 			count: 1
-			path: tests/TestCase.php
-
-		-
-			rawMessage: 'Out of 23 possible param types, only 9 - 39.1 %% actually have it. Add more param types to get over 100 %%'
-			identifier: typeCoverage.paramTypeCoverage
-			count: 2
 			path: tests/TestCase.php
 
 		-
@@ -317,8 +305,3 @@ parameters:
 			identifier: return.phpDocType
 			count: 1
 			path: tests/stubs/ValidEmptyDataProvider.php
-
-		-
-			rawMessage: 'Out of 23 possible declare(strict_types=1), only 22 - 95.7 %% actually have it. Add more declares to get over 100 %%'
-			count: 1
-			path: tests/stubs/views/index.blade.php
