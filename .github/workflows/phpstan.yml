@@ -1,7 +1,10 @@
 name: PHPStan
 
 on:
+  # Pull requests run on `pull_request`. A push to any branch would run them twice.
   push:
+    branches:
+      - master
     paths:
       - '**.php'
       - 'phpstan.neon.dist'
