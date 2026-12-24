@@ -1,23 +1,38 @@
-name: Check & fix styling
+name: Pint
 
-on: [push]
+on:
+  # Pull requests run on `pull_request`. A push to any branch would run them twice.
+  push:
+    branches:
+      - master
+    paths: &paths
+      - '**.php'
+      - 'pint.json'
+      - 'composer.json'
+      - '.github/workflows/pint.yml'
+  pull_request:
+    paths: *paths
+
+permissions:
+  contents: read
 
 jobs:
   pint:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ github.head_ref }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Run Laravel Pint
-        uses: aglipanci/laravel-pint-action@2.6
+      - name: Setup PHP
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
-          verboseMode: true
+          php-version: '8.4'
+          coverage: none
 
-      - name: Commit changes
-        uses: stefanzweifel/git-auto-commit-action@v7
-        with:
-          commit_message: "style: PHP Linting (Pint)"
+      - name: Install dependencies
+        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
+
+      - name: Run Pint (test)
+        run: vendor/bin/pint --test
