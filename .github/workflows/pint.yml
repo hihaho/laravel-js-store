@@ -2,6 +2,10 @@ name: Check & fix styling
 
 on: [push]
 
+# The last step commits the style fixes.
+permissions:
+  contents: write
+
 jobs:
   pint:
     runs-on: ubuntu-latest
