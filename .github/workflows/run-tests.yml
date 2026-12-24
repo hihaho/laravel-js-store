@@ -13,6 +13,9 @@ on:
         branches:
             - master
 
+permissions:
+  contents: read
+
 jobs:
   # An action update changes only `uses:` lines, so it does not need every matrix job. Any
   # other change, or a failed lookup, runs the full matrix.
